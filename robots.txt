@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://menusemanal.github.io/sitemap.xml
