@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://menusemanal.github.io/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://menusemanal.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://menusemanal.github.io/mexico/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://menusemanal.github.io/"/>
+  </url>
+  <url>
+    <loc>https://menusemanal.github.io/mexico/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://menusemanal.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://menusemanal.github.io/mexico/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://menusemanal.github.io/"/>
+  </url>
+  <url>
+    <loc>https://menusemanal.github.io/menu-semanal-familiar/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://menusemanal.github.io/menu-semanal-economico/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://menusemanal.github.io/menu-semanal-facil/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://menusemanal.github.io/menu-semanal-vegetariano/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+</urlset>
