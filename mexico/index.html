@@ -97,6 +97,10 @@ form.gen legend,form.gen .lbl{font-weight:800;margin-bottom:8px;padding:0;displa
 .chk input{width:20px;height:20px;accent-color:var(--blue);margin:0;flex:none}
 input[type=number]{font:inherit;width:100%;max-width:120px;padding:10px 12px;border:1.5px solid #94a3b8;border-radius:10px;background:#fff;color:var(--ink)}
 .hint{font-size:.88rem;color:var(--muted);margin:6px 0 0}
+form.gen .f-evitar{grid-column:2/-1}.opc{font-weight:400;color:var(--muted)}
+input#evitar{font:inherit;width:100%;padding:10px 12px;border:1.5px solid #94a3b8;border-radius:10px;background:#fff;color:var(--ink)}
+input#kcal{max-width:140px}.dia-kcal{display:block;font-size:.85rem;font-weight:400;color:var(--muted)}
+@media (max-width:900px){form.gen .f-kcal,form.gen .f-evitar{grid-column:1/-1}}
 .form-pie{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .form-pie .btn-pill{font-size:1.05rem;padding:13px 28px}
 .err{color:var(--err);font-weight:700;margin:0}
@@ -305,6 +309,16 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
 <label class="chk"><input type="checkbox" name="rapido"> Rápido (30 min o menos)</label>
 <label class="chk"><input type="checkbox" name="eco"> Económico</label>
 </fieldset>
+<div class="f-kcal">
+<label class="lbl" for="kcal">Calorías al día por persona <span class="opc">(opcional)</span></label>
+<input type="number" id="kcal" name="kcal" min="1200" max="4000" step="50" placeholder="2000" inputmode="numeric" aria-describedby="kcal-ayuda">
+<p class="hint" id="kcal-ayuda">Ajustamos platos y cantidades. Orientativo: no es una dieta.</p>
+</div>
+<div class="f-evitar">
+<label class="lbl" for="evitar">Lo que no quieren comer <span class="opc">(opcional)</span></label>
+<input type="text" id="evitar" name="evitar" maxlength="200" autocomplete="off" placeholder="Por ejemplo: champiñones, atún, chile" aria-describedby="evitar-ayuda">
+<p class="hint" id="evitar-ayuda">Escríbelo separado por comas. No sirve para alergias: revisa siempre los ingredientes.</p>
+</div>
 <div class="form-pie">
 <button type="submit" class="btn btn-pill">Generar menú semanal →</button>
 <p id="form-error" class="err" aria-live="assertive"></p>
@@ -483,6 +497,18 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
   avisoMedico: 'No es consejo médico ni nutricional; si tienes una enfermedad o necesidades especiales, consulta a un profesional de la salud.',
   litro: 'L', alGusto: 'al gusto', persona: 'persona', personas: 'personas', dia: 'Día', dias: 'días',
   tuMenu: 'Tu menú semanal', caption: 'Menú semanal para {n} {p}',
+  kcalBajo: 'Para menos de 1.200 kcal al día por persona no preparamos menú: consúltalo con un profesional sanitario.',
+  kcalAlto: 'Escribe un objetivo de 4.000 kcal al día o menos.',
+  kcalObjetivo: 'Objetivo: {k} kcal al día por persona. Para {comidas}: ≈ {t} kcal ({p} % del día, reparto orientativo); el resto, para {resto}. Hemos elegido platillos y ajustado las cantidades para acercarnos: es una estimación, no una dieta.',
+  kcalDia: '≈ {k} kcal',
+  restoDia: { desayuno: 'el desayuno', comida: 'la comida', cena: 'la cena', mm: 'la media mañana', mer: 'la merienda' },
+  kcalLejosBajo: 'Con raciones normales de estos platillos nos quedamos en ≈ {r} kcal de media para {comidas} (objetivo ≈ {t}): completa con pan, fruta, lácteos o frutos secos.',
+  kcalLejosAlto: 'Con raciones razonables de estos platillos nos pasamos: ≈ {r} kcal de media para {comidas} (objetivo ≈ {t}). Elige platillos más ligeros con «Cambiar este platillo».',
+  evitarNota: 'Sin: {lista}. Hemos quitado los platillos que lo llevan; si es solo un condimento (ajo, cebolla, perejil…), lo hemos quitado de la receta y de la lista.',
+  evitarNoEsta: 'No aparece en ningún platillo: {lista}.',
+  evitarAlergia: 'Ojo: el generador no filtra alérgenos (gluten, lactosa, frutos secos…). Si hay alergias o intolerancias, revisa los ingredientes y las etiquetas de cada producto.',
+  evitarPocos: 'Con lo que has quitado quedan pocos platillos para {meal}: algunos se repiten en la semana.',
+  evitarNada: 'Con lo que has escrito no queda ningún platillo para {meal}. Quita algo de la lista.',
   kcalMeta: '≈ {k} kcal por porción',
   kcalNota: 'Calorías aproximadas por porción (una persona), calculadas con valores de referencia de tablas de composición de alimentos. Pueden variar bastante según la marca, el tamaño de las piezas y el aceite que uses: tómalas como orientación, no como dato exacto.',
   ingredientes: 'Ingredientes', porPersona: 'Cantidades por persona.', economico: 'Económico',
@@ -499,7 +525,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
   noCopiado: 'Tu navegador no permitió copiar. Usa «Imprimir / guardar PDF».',
   copiaTitulo: 'MENÚ SEMANAL',
   eligeComida: 'Elige al menos una comida para planear (desayuno, comida o cena).',
-  relaxNota: 'En la {meal} no hay siete platillos distintos que cumplan todas tus preferencias, así que {why}.',
+  relaxNota: 'En {meal} no hay siete platillos distintos que cumplan todas tus preferencias, así que {why}.',
   relaxEco: 'incluimos algunos platillos rápidos que no son de los más económicos',
   relaxRapido: 'incluimos algunos platillos de más de 30 minutos',
   relaxAmbos: 'incluimos platillos de más de 30 minutos o un poco menos económicos',
@@ -604,6 +630,101 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
     return frac(v) + (plain ? '' : ' ' + (v <= 1 ? g.l[0] : g.l[1]));
   }
 
+
+  // --- Objetivo de calorías y «lo que no quieren comer» ---
+  var SHARE = { desayuno: 0.25, comida: 0.35, cena: 0.25 };
+  function fac(s, pr) {
+    pr = pr || state.pr;
+    var d = byId[s.id];
+    if (!pr.kcal || !d.kcal) return 1;
+    var f = pr.kcal * SHARE[s.meal] / d.kcal;
+    f = Math.min(1.4, Math.max(0.75, f));
+    return Math.round(f * 20) / 20;
+  }
+  function kcalPen(plan, pr) {
+    if (!pr.kcal) return 0;
+    var pen = 0;
+    plan.forEach(function (s) {
+      var d = byId[s.id];
+      if (!d.kcal) return;
+      var t = pr.kcal * SHARE[s.meal], dev = Math.abs(d.kcal * fac(s, pr) - t) / t;
+      if (dev > 0.1) pen += Math.round((dev - 0.1) * 30);
+    });
+    return pen;
+  }
+  function norm(s) {
+    return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ');
+  }
+  function variants(w) {
+    var v = [w];
+    if (w.length > 3 && /s$/.test(w)) v.push(w.slice(0, -1));
+    if (w.length > 4 && /es$/.test(w)) v.push(w.slice(0, -2));
+    return v;
+  }
+  function wordsMatch(term, text) {
+    var tw = norm(text).split(/\s+/).filter(Boolean);
+    var tv = {};
+    tw.forEach(function (w) { variants(w).forEach(function (x) { tv[x] = 1; }); });
+    return term.every(function (w) { return variants(w).some(function (x) { return tv[x]; }); });
+  }
+  var STOP = { no: 1, me: 1, nos: 1, gusta: 1, gustan: 1, quiero: 1, queremos: 1, comer: 1, como: 1, comemos: 1, el: 1, la: 1, los: 1, las: 1,
+    de: 1, del: 1, y: 1, ni: 1, sin: 1, nada: 1, con: 1, odio: 1, odiamos: 1, tomamos: 1, tomo: 1, nunca: 1, ningun: 1, ninguna: 1, en: 1, a: 1, al: 1 };
+  var GEN = {
+    pescado: function (k, g) { return (g.f || '').indexOf('p') > -1; },
+    pescados: function (k, g) { return (g.f || '').indexOf('p') > -1; },
+    marisco: function (k) { return /^(gambas|calamar|mejillones)$/.test(k); },
+    mariscos: function (k) { return /^(gambas|calamar|mejillones)$/.test(k); },
+    carne: function (k, g) { return (g.f || '').indexOf('c') > -1; },
+    carnes: function (k, g) { return (g.f || '').indexOf('c') > -1; },
+    cerdo: function (k, g) { return (g.f || '').indexOf('k') > -1 || k === 'cerdo' || k === 'costilla'; },
+    puerco: function (k, g) { return (g.f || '').indexOf('k') > -1 || k === 'cerdo' || k === 'costilla'; },
+    res: function (k) { return /^(ternera|molida_res|bistec|picada_mixta)$/.test(k); },
+    ternera: function (k) { return /^(ternera|molida_res|bistec|picada_mixta)$/.test(k); },
+    pollo: function (k) { return /^(pollo_muslo|pechuga|pierna)$/.test(k); },
+    lacteo: function (k) { return /^(leche|queso_rallado|queso_fresco|mozzarella|queso_oaxaca|crema|yogur)$/.test(k); },
+    lacteos: function (k) { return /^(leche|queso_rallado|queso_fresco|mozzarella|queso_oaxaca|crema|yogur)$/.test(k); },
+    queso: function (k) { return /^(queso_rallado|queso_fresco|mozzarella|queso_oaxaca)$/.test(k); },
+    quesos: function (k) { return /^(queso_rallado|queso_fresco|mozzarella|queso_oaxaca)$/.test(k); },
+    huevo: function (k) { return k === 'huevo'; },
+    huevos: function (k) { return k === 'huevo'; },
+    picante: function (k) { return /^(serrano|jalapeno|poblano|guajillo|pasilla|chipotle)$/.test(k); },
+    chile: function (k) { return /^(serrano|jalapeno|poblano|guajillo|pasilla|chipotle)$/.test(k); },
+    chiles: function (k) { return /^(serrano|jalapeno|poblano|guajillo|pasilla|chipotle)$/.test(k); },
+    legumbre: function (k, g) { return (g.f || '').indexOf('l') > -1 || /^(lentejas|garbanzos|alubias|garb_cocidos|lent_cocidas|frijol|frijoles_coc|habas|garbanzo|garbanzo_lata)$/.test(k); },
+    legumbres: function (k, g) { return (g.f || '').indexOf('l') > -1 || /^(lentejas|garbanzos|alubias|garb_cocidos|lent_cocidas|frijol|frijoles_coc|habas|garbanzo|garbanzo_lata)$/.test(k); }
+  };
+  var ALERG = /\b(gluten|celiac[oa]s?|lactosa|alergi[ao]s?|alergic[oa]s?|intoleran\w*|frutos secos|nueces|cacahuetes?|cacahuates?|marisco alergia|sesamo|mostaza|sulfitos?)\b/;
+  // Condimentos y aromáticos: si no los quieren, se quitan de la receta (el plato se puede hacer sin ellos)
+  // (valor = cantidad máxima por persona para considerarlo condimento; si lleva más, el plato se quita)
+  var QUITABLE = { ajo: 1, cebolla: 0.3, perejil: 9, cilantro: 9, limon: 0.5, serrano: 0.5, jalapeno: 0.5, laurel: 9, pimenton: 9, comino: 9,
+    oregano: 9, pimienta: 9, canela: 9, epazote: 9, azafran: 9, vinagre: 9, soja: 9 };
+  function parseEvitar(txt) {
+    var res = { ex: {}, quita: {}, ok: [], no: [], alerg: false, gen: {} };
+    if (!txt || !txt.trim()) return res;
+    res.alerg = ALERG.test(norm(txt));
+    txt.split(/[,;\n\/]+|\s+y\s+|\s+ni\s+/).forEach(function (raw) {
+      var term = norm(raw).split(/\s+/).filter(function (w) { return w && !STOP[w]; });
+      if (!term.length) return;
+      var hit = 0;
+      if (term.length === 1 && /^pescados?$/.test(term[0])) res.gen.pescado = 1;
+      if (term.length === 1 && /^legumbres?$/.test(term[0])) res.gen.legumbre = 1;
+      D.dishes.forEach(function (d) {
+        if (wordsMatch(term, d.n)) { res.ex[d.id] = 1; hit++; return; }
+        d.i.forEach(function (it) {
+          var g = D.ing[it[0]];
+          var m = (term.length === 1 && GEN[term[0]] && GEN[term[0]](it[0], g)) || wordsMatch(term, g.n);
+          if (!m) return;
+          hit++;
+          if (QUITABLE[it[0]] && it[1] <= QUITABLE[it[0]]) res.quita[it[0]] = 1; else res.ex[d.id] = 1;
+        });
+      });
+      var label = raw.trim().split(/\s+/).filter(function (w) { return !STOP[norm(w).trim()]; }).join(' ');
+      if (hit) res.ok.push(label);
+      else if (!ALERG.test(norm(raw))) res.no.push(label);
+    });
+    return res;
+  }
+
   function readPrefs() {
     var fd = new FormData(form);
     var p = parseInt(fd.get('personas'), 10);
@@ -614,7 +735,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
     return {
       personas: p, meals: meals,
       sinCarne: !!fd.get('sinCarne'), sinPescado: !!fd.get('sinPescado'), sinCerdo: !!fd.get('sinCerdo'),
-      rapido: !!fd.get('rapido'), eco: !!fd.get('eco'), aviso: aviso
+      rapido: !!fd.get('rapido'), eco: !!fd.get('eco'), aviso: aviso,
+      kcalRaw: String(fd.get('kcal') || '').replace(/[^0-9]/g, ''),
+      kcal: parseInt(String(fd.get('kcal') || '').replace(/[^0-9]/g, ''), 10) || 0,
+      ev: parseEvitar(String(fd.get('evitar') || '').slice(0, 200))
     };
   }
 
@@ -622,6 +746,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
     if (pr.sinCarne && d.fx.c) return false;
     if (pr.sinPescado && d.fx.p) return false;
     if (pr.sinCerdo && d.fx.k) return false;
+    if (pr.ev && pr.ev.ex[d.id]) return false;
     return true;
   }
   function buildPools(pr) {
@@ -632,6 +757,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
         return (!pr.rapido || d.min <= 30) && (!pr.eco || d.e);
       });
       var mn = D.meals.filter(function (x) { return x.k === m; })[0].n.toLowerCase();
+      if (!base.length) { pools[m] = []; return; }
+      if (base.length < 7 && pr.ev && pr.ev.ok.length) notes.push(T.evitarPocos.replace('{meal}', T.restoDia[m]));
       if (full.length >= 7) { pools[m] = full; return; }
       var relaxed = null, why = '';
       if (pr.eco && pr.rapido) {
@@ -646,7 +773,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
       // Mantener primero los que sí cumplen todo
       pools[m] = relaxed;
       pools[m].preferred = full.map(function (d) { return d.id; });
-      notes.push(T.relaxNota.replace('{meal}', mn).replace('{why}', why));
+      notes.push(T.relaxNota.replace('{meal}', T.restoDia[m]).replace('{why}', why));
     });
     return { pools: pools, notes: notes };
   }
@@ -658,6 +785,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
     Object.keys(D.rules.min).forEach(function (t) {
       var v = Math.round(D.rules.min[t] * k);
       if (t === 'pescado' && pr.sinPescado) v = 0;
+      if (pr.ev && pr.ev.gen[t]) v = 0;
       mins[t] = v;
     });
     Object.keys(D.rules.max).forEach(function (t) {
@@ -667,7 +795,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
   }
 
   function score(plan, pr, tg) {
-    var pen = 0, cnt = {}, carne = 0, roja = 0, eggs = 0, ids = {}, azul = 0;
+    var pen = kcalPen(plan, pr), cnt = {}, carne = 0, roja = 0, eggs = 0, ids = {}, azul = 0;
     plan.forEach(function (s) {
       var d = byId[s.id];
       if (ids[s.id]) pen += 100;
@@ -719,6 +847,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
 
   function generate(pr) {
     var bp = buildPools(pr);
+    var vacia = pr.meals.filter(function (m) { return !bp.pools[m].length; })[0];
+    if (vacia) { $('#form-error').textContent = T.evitarNada.replace('{meal}', T.restoDia[vacia]); return false; }
     var slots = [];
     for (var d = 0; d < 7; d++) pr.meals.forEach(function (m) { slots.push({ day: d, meal: m }); });
     var best = null, bestScore = Infinity, tg = targets(pr, slots);
@@ -740,6 +870,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
     }
     state = { pr: pr, plan: best, pools: bp.pools, notes: bp.notes, tg: tg };
     render();
+    return true;
   }
 
   function changeDish(idx) {
@@ -768,7 +899,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
     var tot = {};
     state.plan.forEach(function (s) {
       byId[s.id].i.forEach(function (x) {
-        tot[x[0]] = (tot[x[0]] || 0) + x[1] * state.pr.personas;
+        if (state.pr.ev.quita[x[0]]) return;
+        tot[x[0]] = (tot[x[0]] || 0) + x[1] * state.pr.personas * fac(s);
       });
     });
     var groups = D.sections.map(function (sec) {
@@ -818,6 +950,22 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
       }
     });
     if (pr.sinCerdo && T.notaCerdo) notes.push(T.notaCerdo);
+    if (pr.ev.ok.length) notes.push(T.evitarNota.replace('{lista}', pr.ev.ok.join(', ')));
+    if (pr.ev.no.length) notes.push(T.evitarNoEsta.replace('{lista}', pr.ev.no.join(', ')));
+    if (pr.ev.alerg) notes.push(T.evitarAlergia);
+    if (pr.kcal) {
+      var sh = 0, nm = pr.meals.map(function (m) { sh += SHARE[m]; return T.restoDia[m]; });
+      var resto = Object.keys(SHARE).filter(function (m) { return pr.meals.indexOf(m) < 0; }).map(function (m) { return T.restoDia[m]; });
+      resto.push(T.restoDia.mm, T.restoDia.mer);
+      var cj = nm.length > 1 ? nm.slice(0, -1).join(', ') + T.y + nm[nm.length - 1] : nm[0];
+      var rj = resto.length > 1 ? resto.slice(0, -1).join(', ') + T.y + resto[resto.length - 1] : resto[0];
+      var tot = 0; state.plan.forEach(function (s) { tot += (byId[s.id].kcal || 0) * fac(s); });
+      var med = tot / 7, obj = pr.kcal * sh;
+      var lej = med < obj * 0.9 ? T.kcalLejosBajo : med > obj * 1.1 ? T.kcalLejosAlto : '';
+      if (lej) notes.unshift(lej.replace('{r}', num(Math.round(med / 10) * 10, 0)).replace('{comidas}', cj).replace('{t}', num(Math.round(obj / 10) * 10, 0)));
+      notes.unshift(T.kcalObjetivo.replace('{k}', num(pr.kcal, 0)).replace('{comidas}', cj)
+        .replace('{t}', num(Math.round(pr.kcal * sh / 10) * 10, 0)).replace('{p}', Math.round(sh * 100)).replace('{resto}', rj));
+    }
     state.allNotes = notes;
     notes.forEach(function (n) { h += '<p class="nota" role="note">' + esc(n) + '</p>'; });
     h += '<p class="resumen">' + esc(summary()) + '</p>';
@@ -826,18 +974,21 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
     pr.meals.forEach(function (m) { h += '<th scope="col">' + esc(mealName(m)) + '</th>'; });
     h += '</tr></thead><tbody>';
     for (var d = 0; d < 7; d++) {
-      h += '<tr><th scope="row">' + D.days[d] + '</th>';
+      var dk = 0;
+      state.plan.forEach(function (s) { if (s.day === d) dk += (byId[s.id].kcal || 0) * fac(s); });
+      h += '<tr><th scope="row">' + D.days[d] + (pr.kcal ? '<span class="dia-kcal">' + esc(T.kcalDia.replace('{k}', num(Math.round(dk / 10) * 10, 0))) + '</span>' : '') + '</th>';
       state.plan.forEach(function (s, idx) {
         if (s.day !== d) return;
-        var x = byId[s.id];
+        var x = byId[s.id], f = fac(s);
         h += '<td data-label="' + esc(mealName(s.meal)) + '" data-id="' + x.id + '" data-idx="' + idx + '">';
         h += '<strong class="plato">' + esc(x.n) + '</strong>';
         h += '<span class="meta">' + esc(T.tipos[x.t]) + ' · ' + x.min + ' min' + (x.e ? ' · ' + T.economico : '') + '</span>';
-        if (x.kcal) h += '<span class="meta kcal">' + esc(T.kcalMeta.replace('{k}', x.kcal)) + '</span>';
+        if (x.kcal) h += '<span class="meta kcal">' + esc(T.kcalMeta.replace('{k}', num(Math.round(x.kcal * f / 10) * 10, 0))) + '</span>';
         h += '<details><summary>' + T.ingredientes + '</summary><ul>';
         x.i.forEach(function (it) {
           var g = D.ing[it[0]];
-          h += '<li>' + esc(g.n) + ': ' + esc(kitchen(it[1] * pr.personas, g, it[0])) + '</li>';
+          if (pr.ev.quita[it[0]]) return;
+          h += '<li>' + esc(g.n) + ': ' + esc(kitchen(it[1] * pr.personas * f, g, it[0])) + '</li>';
         });
         h += '</ul><small>' + esc(T.paraN.replace('{n}', pr.personas).replace('{p}', pr.personas === 1 ? T.persona : T.personas)) + '</small></details>';
         h += '<button type="button" class="btn-cambiar no-print" data-idx="' + idx + '" aria-label="' +
@@ -892,7 +1043,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
     for (var d = 0; d < 7; d++) {
       L.push(D.days[d]);
       state.plan.forEach(function (s) {
-        if (s.day === d) L.push('  ' + mealName(s.meal) + ': ' + byId[s.id].n + (byId[s.id].kcal ? ' (≈ ' + byId[s.id].kcal + ' kcal)' : ''));
+        if (s.day === d) L.push('  ' + mealName(s.meal) + ': ' + byId[s.id].n + (byId[s.id].kcal ? ' (≈ ' + num(Math.round(byId[s.id].kcal * fac(s) / 10) * 10, 0) + ' kcal)' : ''));
       });
     }
     L.push('');
@@ -936,8 +1087,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:.93rem;col
     e.preventDefault();
     var pr = readPrefs(), err = $('#form-error');
     if (!pr.meals.length) { err.textContent = T.eligeComida; return; }
+    if (pr.kcalRaw && pr.kcal < 1200) { err.textContent = T.kcalBajo; return; }
+    if (pr.kcal > 4000) { err.textContent = T.kcalAlto; return; }
     err.textContent = pr.aviso;
-    generate(pr);
+    if (generate(pr) === false) return;
     var t = $('#resultado-titulo');
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (t) t.focus({ preventScroll: true });
